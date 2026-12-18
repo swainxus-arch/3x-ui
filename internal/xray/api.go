@@ -1654,7 +1654,7 @@ func (x *XrayAPI) getTraffic(ctx context.Context, requireComplete bool, confirm 
 			if !ok || stat.Value < lastValue {
 				lastValue = 0
 			}
-			value := stat.Value - lastValue
+			value := (stat.Value - lastValue) * TrafficUsageMultiplier
 			if matches := trafficRegex.FindStringSubmatch(stat.Name); len(matches) == 4 {
 				processTraffic(matches, value, tagTrafficMap)
 			} else if matches := clientTrafficRegex.FindStringSubmatch(stat.Name); len(matches) == 3 {
