@@ -1,5 +1,9 @@
 package xray
 
+// TrafficUsageMultiplier scales every traffic delta collected from Xray before
+// it is accounted. Changing it affects totals, quotas and resets together.
+const TrafficUsageMultiplier int64 = 2
+
 // Traffic represents network traffic statistics for Xray connections.
 // It tracks upload and download bytes for inbound or outbound traffic.
 type Traffic struct {
